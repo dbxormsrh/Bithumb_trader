@@ -1,0 +1,15 @@
+{
+    "api_key": "",
+    "secret_key": "",
+    "trading": {
+        "is_dry_run": true,
+        "target_coins": ["BTC/KRW", "ETH/KRW", "SOL/KRW"],
+        "timeframes": ["4h", "1d"],
+        "max_position_size_krw": 500000,
+        "risk_reward_min": 2.0
+    },
+    "llm": {
+        "model": "llama3:latest",
+        "api_url": "http://localhost:11434/api/generate"
+    }
+}

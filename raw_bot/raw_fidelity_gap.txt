@@ -1,0 +1,24 @@
+[Raw Bot: 고정밀 시뮬레이션(High-Fidelity)을 위한 개선 요청서]
+
+Raw Bot은 초단타(HFT) 기초 모델로서 데이터의 정밀도와 실행 지연에 매우 민감함. 현재의 단순화된 시뮬레이션 로직을 실제 시장 물리 법칙에 가깝게 보완해야 함.
+
+1. 동적 슬리피지 모델링 (Dynamic Slippage)
+- 현황: 0.05% 고정 슬리피지 적용.
+- 개선: 초단타 봇의 특성상 주문 빈도가 높으므로, orderbook의 호가 깊이(Depth)와 내 주문 수량(amount)을 실시간으로 비교하여 체결가를 산출하는 '호가 긁기(Walking the Book)' 로직을 api_client.py에 필수 구현.
+
+2. 데이터 오염 방지 (Data Staleness Check)
+- 현황: Ticker 조회와 Orderbook 조회 사이의 시차를 무시함.
+- 개선: 초단타 환경에서는 100ms의 시차로도 호가가 수십 번 바뀔 수 있음. 두 데이터 수집 시점의 timestamp 차이를 확인하고, 200ms 이상 차이 날 경우 해당 시그널을 폐기하는 로직을 TraderLoop에 추가.
+
+3. 체결 확인 지표 도입 (Execution Verification)
+- 현황: 호가 잔량(Imbalance)만으로 판단.
+- 개선: 실제 거래가 수반되지 않는 허수 주문(Spoofing)을 필터링하기 위해, fetch_trades를 통해 최근 실제 체결 거래량과 호가 잔량의 움직임을 교차 검증하는 로직을 data_engine.py에 보강.
+
+4. API 호출 최적화 및 Rate Limit 관리
+- 현황: 종목별로 매 루프마다 개별 API 호출.
+- 개선: Bithumb의 fetch_tickers() 등 벌크(Bulk) API를 활용하여 호출 횟수를 줄이고, API 호출 실패 시 지수 백오프(Exponential Backoff)를 적용한 재시도 로직 강화.
+
+[수정 대상 파일]
+- raw_bot/src/api_client.py: 동적 슬리피지 및 정밀도 처리.
+- raw_bot/src/trader_loop.py: 데이터 시차 체크 및 호출 최적화.
+- raw_bot/src/data_engine.py: 실체결 데이터 교차 검증 로직.

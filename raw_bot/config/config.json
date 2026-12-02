@@ -1,0 +1,12 @@
+{
+    "api_key": "ENV_BITHUMB_API_KEY",
+    "secret_key": "ENV_BITHUMB_SECRET_KEY",
+    "trading": {
+        "target_coins": ["BTC/KRW", "ETH/KRW", "XRP/KRW", "SOL/KRW", "DOGE/KRW"],
+        "budget": 1000000,
+        "is_dry_run": true,
+        "max_exposure_pct": 0.25,
+        "stop_loss_pct": 0.05,
+        "take_profit_pct": 0.10
+    }
+}

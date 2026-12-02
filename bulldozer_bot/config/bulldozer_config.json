@@ -1,0 +1,16 @@
+{
+    "api_key": "",
+    "secret_key": "",
+    "trading": {
+        "is_dry_run": true,
+        "max_target_coins": 3,
+        "rotation_interval_hours": 24,
+        "base_order_size_krw": 50000,
+        "stop_loss_pct": -0.01,
+        "take_profit_pct": 0.005
+    },
+    "model": {
+        "imbalance_threshold": 0.25,
+        "tick_volume_threshold": 1.5
+    }
+}
